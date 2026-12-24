@@ -2,11 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://seuraphotos.app/schema/edit/1.0.json",
   "title": "Seura Edit Format 1.0",
-  "description": "Non-destructive edits, tags, and rating for one photo, or a preset. See spec/edit-format.md. Some rules can't be expressed in JSON Schema and must be checked in code: canonical operation order, each operation id appearing at most once, and tags not differing only in letter case.",
+  "description": "Non-destructive edits, tags, and rating for one photo, or a preset. See spec/edit-format.md. Some rules can't be expressed in JSON Schema and must be checked in code: canonical operation order, each operation id appearing at most once, tags not differing only in letter case, undone history records last, and no repeated names in an object.",
   "type": "object",
   "required": ["format", "formatVersion"],
   "properties": {
-    "$schema": { "type": "string", "format": "uri" },
+    "$schema": { "type": "string" },
     "format": { "const": "seura-edit" },
     "formatVersion": { "const": "1.0" },
     "kind": {
@@ -22,7 +22,7 @@
       },
       "additionalProperties": true
     },
-    "modified": { "type": "string", "format": "date-time" },
+    "modified": { "$ref": "#/$defs/utcTime" },
     "photo": { "$ref": "#/$defs/photo" },
     "operations": {
       "type": "array",
@@ -66,6 +66,11 @@
   },
 
   "$defs": {
+    "utcTime": {
+      "description": "Date and time in UTC, such as 2026-10-17T19:40:12Z.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
     "fraction": { "type": "number", "minimum": 0, "maximum": 1 },
     "reverseDomainName": {
       "type": "string",
@@ -305,7 +310,7 @@
       "type": "object",
       "required": ["at", "changes"],
       "properties": {
-        "at": { "type": "string", "format": "date-time" },
+        "at": { "$ref": "#/$defs/utcTime" },
         "label": { "type": "string" },
         "undone": { "description": "Present and true when the record has been undone and not redone. Undone records are always last.", "const": true },
         "changes": {
@@ -314,7 +319,7 @@
           "items": {
             "oneOf": [
               {
-                "description": "An operation was added, changed, or removed. null means absent.",
+                "description": "An operation was added, changed, or removed. null means absent or switched off.",
                 "type": "object",
                 "required": ["op", "from", "to"],
                 "properties": {

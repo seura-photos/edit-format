@@ -1,0 +1,7 @@
+{
+  "$schema": "../schema/1.0.json",
+  "format": "seura-edit",
+  "formatVersion": "1.0",
+  "photo": { "file": "IMG_3002.jpg", "size": 3120044 },
+  "rating": 2
+}

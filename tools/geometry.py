@@ -21,11 +21,12 @@ def round_half_up(value):
 
 def crop_pixels(crop, width, height):
     """The crop's left, top, width and height in whole pixels of the
-    oriented photo's W × H frame; never smaller than one pixel."""
-    left = round_half_up(crop["x"] * width)
-    top = round_half_up(crop["y"] * height)
-    across = max(1, round_half_up(crop["width"] * width))
-    down = max(1, round_half_up(crop["height"] * height))
+    oriented photo's W × H frame; never smaller than one pixel, and never
+    past the frame's edges."""
+    left = min(round_half_up(crop["x"] * width), width - 1)
+    top = min(round_half_up(crop["y"] * height), height - 1)
+    across = min(max(1, round_half_up(crop["width"] * width)), width - left)
+    down = min(max(1, round_half_up(crop["height"] * height)), height - top)
     return left, top, across, down
 
 
@@ -164,6 +165,11 @@ POSITION_CASES = (
         for crop in (
             {"x": 0.25, "y": 0.1, "width": 0.5, "height": 0.7},
             {"x": 0.07, "y": 0.3, "width": 0.93, "height": 0.5},
+            # Cut off at the frame's edge: both halves round up, then a crop
+            # that reaches past it, then one that starts on it.
+            {"x": 0.5, "y": 0.5, "width": 0.5, "height": 0.5},
+            {"x": 0.6, "y": 0.4, "width": 0.8, "height": 0.9},
+            {"x": 1, "y": 1, "width": 0.5, "height": 0.5},
         )
     ]
     + [

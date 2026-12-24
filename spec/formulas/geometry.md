@@ -16,9 +16,13 @@ Without a `seura.crop`, the crop is the whole frame (0, 0, 1, 1); without the ot
 1. **The crop.** In whole pixels of the oriented photo:
 
    ```
-   left = round(x × W)          top = round(y × H)
-   Wc = max(1, round(width × W))    Hc = max(1, round(height × H))
+   left = min(round(x × W), W − 1)
+   top  = min(round(y × H), H − 1)
+   Wc = min(max(1, round(width × W)), W − left)
+   Hc = min(max(1, round(height × H)), H − top)
    ```
+
+   The crop is cut off at the frame's right and bottom edges. That matters when both roundings go up: the right half of a frame 7 pixels wide has left = round(3.5) = 4 and round(3.5) = 4 more pixels, one too many, so Wc is 3.
 
    The result is Wc × Hc pixels. Output pixel (i, j) is at frame position
 
@@ -95,7 +99,7 @@ s = min(1, over each corner g, and each axis with g's component ≠ 0:
           (W / 2 − sign(g.x) × e.x) / |g.x|,   (H / 2 − sign(g.y) × e.y) / |g.y|)
 ```
 
-The fitted crop is then centered on C, with width s × width and height s × height. The turned photo is convex, so a crop whose corners are on it is on it entirely. Seura Photos rounds the fitted crop's edges inward to whole pixels before writing it, so rendering's rounding can't move an edge outward.
+The fitted crop is then centered on C, with width s × width and height s × height. The turned photo is convex, so a crop whose corners are on it is on it entirely. Seura Photos rounds the fitted crop's edges inward to whole pixels before writing it, so rendering's rounding can't move an edge outward. For that to hold in a large photo, the fractions need more than four decimals: with six, an edge stays on its pixel in any photo up to a million pixels across.
 
 ## Test vectors
 

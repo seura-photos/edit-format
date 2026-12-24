@@ -15,11 +15,12 @@ Requires: pip install jsonschema
 """
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -31,7 +32,7 @@ SUPPORTED_MINOR = 0  # this checker implements format 1.0
 
 def _validator(name):
     schema = json.loads((ROOT / "schema" / name).read_text(encoding="utf-8"))
-    return Draft202012Validator(schema, format_checker=FormatChecker())
+    return Draft202012Validator(schema)
 
 
 STRICT = _validator("1.0.json")
@@ -115,9 +116,33 @@ def pick_validator(doc):
     return (STRICT if minor <= SUPPORTED_MINOR else READER), None
 
 
+def _unique(pairs):
+    """An object from its names and values, refusing a repeated name (spec: "File basics")."""
+    names = [name for name, _ in pairs]
+    repeated = sorted({name for name in names if names.count(name) > 1})
+    if repeated:
+        raise ValueError(f"names appear more than once in one object: {', '.join(repeated)}")
+    return dict(pairs)
+
+
+def _number(text):
+    value = float(text)
+    if math.isinf(value):
+        raise ValueError(f"number out of range: {text}")
+    return value
+
+
+def _constant(text):
+    raise ValueError(f"not JSON: {text}")
+
+
+def parse(text):
+    return json.loads(text, object_pairs_hook=_unique, parse_float=_number, parse_constant=_constant)
+
+
 def check_file(path):
     try:
-        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        doc = parse(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return [f"cannot read JSON: {exc}"]
     return check_doc(doc)

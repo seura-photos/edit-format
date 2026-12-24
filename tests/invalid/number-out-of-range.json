@@ -1,0 +1,6 @@
+{
+  "format": "seura-edit",
+  "formatVersion": "1.0",
+  "photo": { "file": "IMG_3002.jpg", "size": 3120044 },
+  "extensions": { "com.example.notes": { "weight": 1e400 } }
+}

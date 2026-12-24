@@ -4,9 +4,9 @@
 
 Each circle darkens and desaturates red pupils inside it. Only red pixels change, so a circle drawn generously around a pupil leaves the iris, the white of the eye, lashes and skin as they are, and keeps the catchlight, which isn't red.
 
-**Where.** The regions are on the upright photo: the photo with its orientation metadata applied, before any geometry operation, W × H pixels (edit format, "Coordinates"). A circle's center is (x × W, y × H), and its radius in pixels is ρ = radius × min(W, H). A pixel's position p is where the geometry stage samples the photo for it ([geometry.md](geometry.md)), in the same pixels, so the circles stay on the eyes however the photo is turned, straightened or cropped.
+**Where.** The regions are on the upright photo: the photo with its orientation metadata applied, before any geometry operation, W × H pixels (edit format, "Coordinates"). A circle's center is (x × W, y × H), and its radius in pixels is ρ = radius × min(W, H). A pixel's position p is u, where the geometry stage's coordinate transform puts it ([geometry.md](geometry.md)), in the same pixels and before Catmull-Rom moves a position past the photo's edge back to it, so the circles stay on the eyes however the photo is turned, straightened or cropped.
 
-**How much, by place.** Each circle's weight is 1 inside four fifths of its radius, falls smoothly to 0 at its edge, and is 0 beyond, so there's no ring. Where circles overlap, the largest weight counts, so a pixel is never corrected twice. A circle with radius 0 corrects nothing.
+**How much, by place.** Each circle's weight is 1 inside four fifths of its radius, falls smoothly to 0 at its edge, and is 0 beyond, so there's no ring. Where circles overlap, the largest weight counts, so a pixel is never corrected twice. A circle with radius 0, which a valid file can't hold, corrects nothing.
 
 **How much, by color.** How red the pixel is: its red's lead over the larger of its green and blue, as a share of its red. Red pupils, in linear light, are above 0.85; skin, even reddish skin, stays below about 0.76, and a brown iris lower still. The correction starts at 0.7 and is full at 0.9.
 
