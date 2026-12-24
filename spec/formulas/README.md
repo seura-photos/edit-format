@@ -1,6 +1,6 @@
 # Formulas appendix
 
-The exact math for each core operation, as the specification promises ("Core operations"), written from the reference implementation in Seura Photos. One file per operation, named by its ID. An operation without a file here isn't defined exactly yet; its meaning is the specification's table.
+The exact math for each core operation, as the specification promises ("Core operations"), written from the reference implementation in Seura Photos. One file per operation, named by its ID, except that `seura.orient`, `seura.straighten` and `seura.crop` share [geometry.md](geometry.md).
 
 Each file gives the formula in words and pseudocode, and points to its test vectors. A reader that renders an operation SHOULD match its vectors within the tolerance below.
 

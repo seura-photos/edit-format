@@ -75,13 +75,16 @@ def rule_errors(doc):
         op_id = op.get("id", "")
         if op_id in CORE_RANK:
             return (STAGES.index(CORE_STAGE[op_id]), 0, CORE_RANK[op_id])
+        if isinstance(op_id, str) and op_id.startswith("seura."):
+            return None  # a core operation from a newer minor version: its place isn't known here
         stage = op.get("group")
         return (STAGES.index(stage) if stage in STAGES else len(STAGES), 1, 0)
 
     keys = [sort_key(op) for op in ops if isinstance(op, dict)]
-    for position, (earlier, later) in enumerate(zip(keys, keys[1:]), start=1):
+    known = [(position, key) for position, key in enumerate(keys, start=1) if key is not None]
+    for (_, earlier), (position, later) in zip(known, known[1:]):
         if later < earlier:
-            errors.append(f"operations are not in canonical render order (item {position + 1})")
+            errors.append(f"operations are not in canonical render order (item {position})")
             break
 
     tags = doc.get("tags", [])

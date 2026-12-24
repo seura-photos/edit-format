@@ -69,9 +69,11 @@ The hash is shortened here, and the history is too; a real file would include th
 | `$schema` | No | URL of the JSON Schema for this version, so editors can validate the file. |
 | `format` | Yes | Always `"seura-edit"`. Identifies the file type. |
 | `formatVersion` | Yes | Format version as `"major.minor"`. See [Extensibility and versioning](#extensibility-and-versioning). |
+| `kind` | Presets only | `"preset"`. Absent in a photo's edit file. See [Presets](#presets). |
+| `name` | Presets only | The preset's name. |
 | `writer` | No | The app and version that last wrote the file. Informational. |
 | `modified` | No | When the file was last written, in UTC, ISO 8601. |
-| `photo` | Yes | Identifies the photo. See [Photo identity](#photo-identity). |
+| `photo` | Yes, except in presets | Identifies the photo. See [Photo identity](#photo-identity). |
 | `operations` | No | The current edits, in render order. Absent or empty means unedited. |
 | `tags` | No | The photo's tags, as strings. |
 | `rating` | No | Star rating, an integer from 0 to 5. Absent means 0. |
@@ -249,7 +251,7 @@ A summary of the obligations, for implementers checking their work.
 
 - **Specification.** This document.
 - **JSON Schema.** [`schema/1.0.json`](../schema/1.0.json), JSON Schema 2020-12, served at the stable URL referenced by `$schema`. The reader schema for files with a higher 1.x minor version is [`schema/1.x-reader.json`](../schema/1.x-reader.json).
-- **Conformance tests.** Planned: sample photos, edit files, and expected output images, with a stated tolerance, so another implementation can verify it renders the same result.
+- **Conformance tests.** [Test vectors](../tests/formulas/) for each formula and [reference images](../tests/reference/) for the whole pipeline, with a stated tolerance, so another implementation can verify it renders the same result. The [formulas appendix](formulas/README.md) explains both.
 - **Reference implementation.** Seura Photos' own rendering code, kept usable as a standalone library.
 - **Licenses.** This specification under Creative Commons Attribution 4.0 ([LICENSE-SPEC](../LICENSE-SPEC)); the schema, examples, tests, and reference code under Apache 2.0 ([LICENSE](../LICENSE)).
 

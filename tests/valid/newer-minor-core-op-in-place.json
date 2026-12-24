@@ -1,0 +1,10 @@
+{
+  "format": "seura-edit",
+  "formatVersion": "1.1",
+  "photo": { "file": "IMG_3002.jpg", "size": 3120044 },
+  "operations": [
+    { "id": "seura.contrast", "version": 1, "params": { "amount": 20 } },
+    { "id": "seura.clarity", "version": 1, "params": { "amount": 20 } },
+    { "id": "seura.saturation", "version": 1, "params": { "amount": 20 } }
+  ]
+}
