@@ -1,0 +1,11 @@
+{
+  "format": "seura-edit",
+  "formatVersion": "1.1",
+  "photo": { "file": "IMG_3002.jpg", "size": 3120044 },
+  "operations": [
+    { "id": "seura.exposure", "version": 1, "params": { "ev": 0.2 } }
+  ],
+  "history": [
+    { "at": "2026-12-20T10:02:00Z", "label": "Brightness", "changes": [ { "op": "seura.exposure", "version": 1, "from": null, "to": { "ev": 0.2 } } ] }
+  ]
+}

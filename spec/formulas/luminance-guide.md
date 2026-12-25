@@ -6,7 +6,7 @@
 
 The guide is built once for the whole upright photo (the photo with its orientation metadata applied, as [geometry.md](geometry.md) defines it), before any geometry operation (`seura.orient`, `seura.straighten`, `seura.crop`), and each output pixel looks it up at its position in that photo, the same position geometry samples the photo at. So rotating, flipping, straightening and cropping never change how highlights and shadows look, and the corners a turned photo leaves uncovered never enter the guide. (With straightening, the guide's square averages are square in the photo rather than on screen, a difference too small to see.)
 
-1. **The guide image.** The photo is scaled to fit 1024 pixels on its long side, or kept as it is if it's smaller. Any downscaling filter that averages all the source pixels each guide pixel covers will do, such as an area average, bilinear with a box prefilter, or Lanczos; one that picks single pixels, such as nearest-neighbor, will not, since it lets fine detail alias into the guide. After the guide's 41-pixel averages, the difference between good filters is far below what can be seen. Seura scales the decoded photo with a Lanczos filter before converting it to the working space. Call its size W × H, and its long side L = max(W, H).
+1. **The guide image.** The photo is scaled to fit 1024 pixels on its long side, or kept as it is if it's smaller. Any downscaling filter that averages all the source pixels each guide pixel covers will do, such as an area average, bilinear with a box prefilter, or Lanczos; one that picks single pixels, such as nearest-neighbor, will not, since it lets fine detail alias into the guide. After the guide's 41-pixel averages, the difference between good filters is far below what can be seen. Seura scales the decoded photo with a Lanczos filter before converting it to the working space. Its sides are rounded to whole pixels, at least 1. Call its size W × H, and its long side L = max(W, H).
 2. **Log luminance.** For each pixel of the guide image, white balance (`seura.whiteBalance`) is applied with the file's settings, but not exposure. Then:
 
    ```
@@ -14,7 +14,7 @@ The guide is built once for the whole upright photo (the photo with its orientat
    l = log2(max(Y, 2^−12))
    ```
 
-   The floor, about a sixteenth of the darkest 8-bit level, keeps black from counting as infinitely dark.
+   The floor, a little below the darkest level above black in an 8-bit sRGB photo (about 0.0003), keeps black from counting as infinitely dark.
 3. **Means.** With radius r = max(1, round(0.02 × L)), which is 20 pixels at 1024, mean(v) is the average of v over the (2r + 1) × (2r + 1) square around each pixel. Pixels past the image's edge repeat the nearest edge pixel. It's computed as a mean across, then a mean down.
 4. **Coefficients.** For each guide pixel, with ε = 0.1 (stops squared):
 

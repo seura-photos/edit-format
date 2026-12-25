@@ -21,13 +21,12 @@ The original photo is never modified. Any app that implements this format can re
 | [`examples/`](examples/) | Valid example files: an edited photo, a tag-only file, a photo with undone changes ready to redo, and a preset. |
 | [`tests/valid/`](tests/valid/) | Other files that must be accepted, such as one from a newer minor version, or one whose photo details are still to be filled in. |
 | [`tests/invalid/`](tests/invalid/) | Files that must be rejected, one rule each. |
-| [`tools/check.py`](tools/check.py) | Validator: the schema plus the rules JSON Schema can't express (operation order, duplicates, tag case, undone records last). |
+| [`tools/check.py`](tools/check.py) | Validator: the schema plus the rules JSON Schema can't express (operation order, duplicates, tag case, undone records last, repeated names). |
 | [`tools/make_reader_schema.py`](tools/make_reader_schema.py) | Regenerates the reader schema after a change to 1.0.json. |
-| [`spec/formulas/`](spec/formulas/README.md) | The formulas appendix: each core operation's exact math, one file per operation, as they're written. |
+| [`spec/formulas/`](spec/formulas/README.md) | The formulas appendix: each core operation's exact math, one file per operation (geometry's three share one). |
 | [`tests/formulas/`](tests/formulas/) | Test vectors for the formulas: input colors, params, and expected output. |
-| [`tools/formulas.py`](tools/formulas.py) | Regenerates the test vectors after a formula changes. |
-
-Planned: conformance tests with sample photos and expected output images, so other implementations can verify they render identically.
+| [`tests/reference/`](tests/reference/) | Reference images: small photos as numbers, operations, and the expected result, so other implementations can verify they render identically. |
+| [`tools/formulas.py`](tools/formulas.py) | Regenerates the test vectors and reference images after a formula changes. |
 
 ## Validating files
 

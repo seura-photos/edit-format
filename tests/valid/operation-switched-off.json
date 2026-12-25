@@ -1,0 +1,12 @@
+{
+  "format": "seura-edit",
+  "formatVersion": "1.0",
+  "photo": { "file": "IMG_3002.jpg", "size": 3120044 },
+  "operations": [
+    { "id": "seura.exposure", "version": 1, "params": { "ev": 0.3 } },
+    { "id": "seura.contrast", "version": 1, "enabled": false, "params": { "amount": 35 } }
+  ],
+  "history": [
+    { "at": "2026-12-20T10:02:00Z", "label": "Contrast off", "changes": [ { "op": "seura.contrast", "from": { "amount": 35 }, "to": null } ] }
+  ]
+}
