@@ -132,12 +132,19 @@ def _number(text):
     return value
 
 
+def _whole_number(text):
+    _number(text)  # Python's own integers have no limit; a double does
+    return int(text)
+
+
 def _constant(text):
     raise ValueError(f"not JSON: {text}")
 
 
 def parse(text):
-    return json.loads(text, object_pairs_hook=_unique, parse_float=_number, parse_constant=_constant)
+    return json.loads(
+        text, object_pairs_hook=_unique, parse_float=_number, parse_int=_whole_number, parse_constant=_constant
+    )
 
 
 def check_file(path):
