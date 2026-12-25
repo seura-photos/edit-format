@@ -178,7 +178,7 @@ Each record is one user action, which may change several things at once (pasting
 
 - **`at`**: when it happened, UTC, ISO 8601.
 - **`label`**: a short description for menus, such as "Contrast" or "Paste edits".
-- **`changes`**: a list of changes. An operation change is `{ "op": <id>, "from": <params or null>, "to": <params or null> }`, where null means the operation was absent or switched off. See [What history can record](#what-history-can-record). A tag or rating change is `{ "field": "tags" or "rating", "from": <value>, "to": <value> }`.
+- **`changes`**: a list of changes. An operation change is `{ "op": <id>, "from": <params or null>, "to": <params or null> }`, where null means the operation had no effect: it was absent or switched off. See [What history can record](#what-history-can-record). A tag or rating change is `{ "field": "tags" or "rating", "from": <value>, "to": <value> }`.
 - **`undone`**: `true` if the record has been undone and not redone. Absent otherwise. Undone records are always the last records in the array, so redo works after the app is closed and reopened.
 
 Rules:
@@ -197,8 +197,8 @@ Rules:
 An operation change holds only the operation's `params`. So in version 1.0, `from` and `to` describe a core operation at version 1, and what it does to the photo:
 
 - **Params** mean the operation is there, at version 1, switched on, with exactly those settings.
-- **Null** means the operation has no effect: it's absent, or switched off. Switching an operation off is recorded with `to` null, and switching it on with `from` null.
-- The consistency check compares in the same way: null matches an operation that's absent or switched off, and params match only a switched-on version 1 operation with the same settings, numbers compared by value.
+- **Null** means the operation has no effect: it's absent, or switched off at version 1. One at another version never matches, even switched off, since undoing would replace it. Switching an operation off is recorded with `to` null, and switching it on with `from` null.
+- The consistency check compares in the same way: null matches an operation that's absent, or switched off at version 1, and params match only a switched-on version 1 operation with the same settings, numbers compared by value.
 - Applying params stores the operation at version 1, switched on. Applying null removes it. So undo and redo always bring back how the photo looked, though not the settings an operation had while it was switched off.
 
 A change to anything else can't be recorded: a non-core operation, or a core one at another version. A writer that makes one, alone or together with other changes, MUST remove the `history` field, and readers MUST treat a record that holds one as failing the consistency check. The user loses undo for that photo, but undo never gives a wrong result. A later minor version may add fields that record more.
